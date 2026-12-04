@@ -55,6 +55,22 @@ Several photos of the same plate were taken in a row, so near-duplicate images e
 - **Polygons** are in the pixel coordinates of the stored files, without EXIF rotation. `to_coco.py` reports the stored size by default.
 - **People in photos.** The photos show food. They were not systematically screened for people or hands. If you find an identifiable person, open an issue and the photo will be removed from the release.
 
+## Copyright registration
+
+The dataset is registered with the Directorate General of Intellectual Property, Ministry of Law of the Republic of Indonesia (*Surat Pencatatan Ciptaan*, Law No. 28 of 2014 on Copyright):
+
+| | |
+|---|---|
+| Registration number | 001224028 |
+| Application | EC002026060846, 7 May 2026 |
+| Registered title | *Dataset Citra Makanan Khas Buton* |
+| Type of work | Database (*Basis Data*) |
+| Copyright holder | LPPM Universitas Muhammadiyah Buton |
+| First published | 10 April 2026, Baubau |
+| Protection | 50 years from first publication |
+
+The certificate itself is not included in this repository.
+
 ## License
 
 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): free for non-commercial use with attribution. See `LICENSE`.
