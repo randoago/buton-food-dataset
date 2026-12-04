@@ -1,0 +1,8 @@
+images/
+*.JPG
+*.jpg
+*.jpeg
+*.png
+annotations_coco.json
+__pycache__/
+.DS_Store

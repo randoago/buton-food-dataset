@@ -1,0 +1,38 @@
+{
+  "n_images": 472,
+  "n_regions": 1219,
+  "per_class": {
+    "baruasa": {
+      "images": 71,
+      "regions": 196
+    },
+    "cucur": {
+      "images": 17,
+      "regions": 17
+    },
+    "kambewe": {
+      "images": 58,
+      "regions": 219
+    },
+    "kambose": {
+      "images": 44,
+      "regions": 44
+    },
+    "ondeonde": {
+      "images": 107,
+      "regions": 459
+    },
+    "pisang goreng": {
+      "images": 43,
+      "regions": 88
+    },
+    "sanggara banda": {
+      "images": 55,
+      "regions": 55
+    },
+    "waji": {
+      "images": 77,
+      "regions": 141
+    }
+  }
+}

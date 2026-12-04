@@ -1,0 +1,11 @@
+Traditional Buton Food Instance Segmentation Dataset
+Copyright (c) 2026 Rando, Agus Slamet, Muhammad Abdur Rasyid Asruddin
+
+The annotations and the photographs referenced by this repository are licensed
+under the Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0): https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+You may share and adapt the material for non-commercial purposes, provided you
+give appropriate credit (see README, "Citation") and indicate if changes were made.
+
+The scripts in scripts/ may be used under the same terms.

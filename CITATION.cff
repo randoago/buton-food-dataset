@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Traditional Buton Food Instance Segmentation Dataset"
+type: dataset
+authors:
+  - name: "Rando"
+    orcid: "https://orcid.org/0009-0007-4554-8466"
+    affiliation: "Muhammadiyah Buton University"
+  - family-names: "Slamet"
+    given-names: "Agus"
+    orcid: "https://orcid.org/0000-0003-3486-2883"
+    affiliation: "Muhammadiyah Buton University"
+  - family-names: "Asruddin"
+    given-names: "Muhammad Abdur Rasyid"
+    orcid: "https://orcid.org/0009-0005-5621-1311"
+    affiliation: "Muhammadiyah Buton University"
+license: CC-BY-NC-4.0
+repository-code: "https://github.com/randoago/buton-food-dataset"
+keywords: [food image recognition, instance segmentation, Indonesian food, Buton, dataset]
