@@ -2,17 +2,18 @@
 
 Polygon (instance-level) annotations for **eight traditional foods from Buton, Southeast Sulawesi, Indonesia**, a cuisine that is absent from existing food-image datasets.
 
-This repository holds the **annotations, manifest and scripts**. The photographs stay in a public Google Drive folder and are downloaded with `scripts/download_images.py`.
+This repository holds the **photographs, annotations, manifest and scripts**.
 
 ## Contents
 
 | Path | Description |
 |---|---|
+| `images/<class>/<file>` | The 472 photographs (JPEG, 2592×1456 or 2592×1728 px, ~704 MB in total) |
 | `annotations/annotations.csv` | One row per instance: `image`, `class`, `all_points_x`, `all_points_y` (polygon vertices in pixels, original image orientation) |
 | `annotations/manifest.csv` | One row per image: `image`, `class`, `n_regions` |
 | `annotations/stats.json` | Counts per class |
-| `scripts/download_images.py` | Downloads the photos from Google Drive into `images/<class>/<file>` and checks them against the manifest |
-| `scripts/to_coco.py` | Converts the CSV to COCO instance-segmentation JSON (reads image sizes from the downloaded photos) |
+| `scripts/download_images.py` | Optional: downloads the same photos from the Google Drive mirror and checks them against the manifest |
+| `scripts/to_coco.py` | Converts the CSV to COCO instance-segmentation JSON (reads image sizes from the photos) |
 
 ## Classes and counts
 
@@ -33,15 +34,16 @@ The classes are imbalanced: cucur, kambose and sanggara banda have few instances
 
 ## Getting the photos
 
+The photos are in `images/`, so cloning the repository is enough (about 700 MB):
+
 ```bash
-pip install gdown pillow
-python scripts/download_images.py --out images
+git clone https://github.com/randoago/buton-food-dataset.git
+cd buton-food-dataset
+pip install pillow
 python scripts/to_coco.py --images images --out annotations_coco.json
 ```
 
-Source folder: <https://drive.google.com/drive/folders/1KoxTFLQBLIlkoMOnFiZncPg2k_SZ9rxz>
-
-`gdown` may list at most 50 files per Drive folder. The download script reports every photo that is still missing. Fetch those from the Drive web page, or mount Drive in Google Colab.
+A mirror of the original files is kept in a public Google Drive folder: <https://drive.google.com/drive/folders/1KoxTFLQBLIlkoMOnFiZncPg2k_SZ9rxz>. `scripts/download_images.py` fetches from it, but `gdown` may list at most 50 files per folder, so the repository copy is the recommended source.
 
 ## Recommended evaluation practice
 
@@ -52,8 +54,9 @@ Several photos of the same plate were taken in a row, so near-duplicate images e
 - **Annotation snapshot.** This release is built from the annotation export `annotations_single_from_drive.csv`, which contains 519 images and 1,266 instances across 10 classes. This repository keeps the 8 classes used in the accompanying paper. *kasuami* (34 instances) and *tuli-tuli* (13 instances) are excluded because they have too few samples.
 - **Paper counts.** The conference paper reports 510 images and 1,294 instances, which come from an earlier annotation state. Use the counts in this repository when you cite the release.
 - **Label fix.** In the source export, one instance (`kambewe/IMG_2351.JPG`) had the misspelled folder and label `kambwew`. It is mapped to `kambewe` here.
-- **Polygons** are in the pixel coordinates of the stored files, without EXIF rotation. `to_coco.py` reports the stored size by default.
-- **People in photos.** The photos show food. They were not systematically screened for people or hands. If you find an identifiable person, open an issue and the photo will be removed from the release.
+- **Metadata removed.** The photos in `images/` had their EXIF/XMP metadata (camera serial number, GPS block, thumbnails) removed. The compressed image data is byte-for-byte unchanged from the originals.
+- **Orientation.** Polygons are in the pixel coordinates of the stored files. Because the EXIF orientation tag was removed, every viewer shows the photos in their stored orientation, which matches the annotations. One photo (`waji/IMG_2070.JPG`) originally carried a rotate-90° tag. It now displays in its stored landscape orientation.
+- **People in photos.** The photos show food. A thumbnail review of all 472 photos found no people. If you find an identifiable person, open an issue and the photo will be removed from the release.
 
 ## Copyright registration
 
